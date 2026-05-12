@@ -188,9 +188,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-yellow-400 font-sans pb-24">
+    <div className="h-screen w-full bg-black text-yellow-400 font-sans overflow-hidden flex flex-col">
       {/* Header */}
-      <header className="bg-black border-b border-zinc-800 sticky top-0 z-20 px-4 py-4">
+      <header className="bg-black border-b border-zinc-800 shrink-0 z-20 px-4 py-4">
         <div className="max-w-md mx-auto flex justify-between items-center">
           <h1 className="text-xl font-black tracking-tighter text-yellow-400 flex items-center gap-2 italic uppercase">
             <Dumbbell className="w-6 h-6" /> FitFlow
@@ -207,9 +207,10 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-md mx-auto px-4 py-6">
-        <AnimatePresence mode="wait">
+      {/* Main Content - Scrollable area */}
+      <main className="flex-1 scroll-content no-scrollbar overscroll-contain">
+        <div className="max-w-md mx-auto px-4 py-6">
+          <AnimatePresence mode="wait">
           {activeTab === 'workout' && (
             <motion.div 
               key="workout"
@@ -412,10 +413,11 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </main>
 
       {/* Tabs Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-black border-t border-zinc-800 px-8 py-4 flex justify-between items-center z-30 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+      <nav className="shrink-0 bg-black border-t border-zinc-800 px-8 py-3.5 flex justify-between items-center z-30 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] safe-area-inset-bottom">
         <NavButton active={activeTab === 'history'} onClick={() => setActiveTab('history')} icon={<HistoryIcon className="w-6 h-6" />} label="Logs" />
         <NavButton active={activeTab === 'workout'} onClick={() => setActiveTab('workout')} icon={<Dumbbell className="w-6 h-6" />} label="Treinar" />
         <NavButton active={activeTab === 'library'} onClick={() => setActiveTab('library')} icon={<Library className="w-6 h-6" />} label="Bio" />
@@ -626,7 +628,7 @@ function Modal({ children, onClose, title }: { children: React.ReactNode, onClos
             <X className="w-6 h-6" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-5 no-scrollbar">
+        <div className="flex-1 overflow-y-auto p-5 no-scrollbar overscroll-contain">
           {children}
         </div>
       </motion.div>

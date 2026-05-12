@@ -5,6 +5,39 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Mobile Native Behavior */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: fixed; /* Prevent bouncing on iOS */
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Native-feeling scroll content */
+.scroll-content {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.safe-area-inset-bottom {
+  padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+}
+
 /* Hide scrollbars for a cleaner look while keeping functionality */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
