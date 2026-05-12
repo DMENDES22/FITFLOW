@@ -545,32 +545,32 @@ function Timer({ duration, onReset, playBeep }: { duration: number, onReset: (v:
   };
 
   return (
-    <div className="flex flex-col items-center bg-black border border-zinc-800 rounded-3xl p-4 gap-4">
-      <div className="text-4xl font-black text-yellow-400 italic tracking-tighter tabular-nums">
+    <div className="flex flex-col items-center bg-black border border-zinc-800 rounded-2xl p-3 gap-3">
+      <div className="text-3xl font-black text-yellow-400 italic tracking-tighter tabular-nums">
         {formatTime(timeLeft)}
       </div>
-      <div className="flex gap-2 w-full">
+      <div className="flex gap-1.5 w-full">
         <button
           onClick={() => setIsActive(!isActive)}
-          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl font-black italic uppercase text-xs transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl font-black italic uppercase text-[10px] transition-all ${
             isActive 
             ? 'bg-zinc-800 text-yellow-400' 
             : 'bg-yellow-400 text-black shadow-lg shadow-yellow-400/20'
           }`}
         >
-          {isActive ? <><X className="w-4 h-4" /> Parar</> : <><Play className="w-4 h-4" /> Iniciar</>}
+          {isActive ? <><X className="w-3.5 h-3.5" /> Parar</> : <><Play className="w-3.5 h-3.5" /> Iniciar</>}
         </button>
         <button
           onClick={() => {
             setIsActive(false);
             setTimeLeft(duration);
           }}
-          className="px-4 py-3 bg-zinc-900 text-zinc-500 rounded-2xl hover:text-yellow-400 transition-colors"
+          className="px-3 py-2.5 bg-zinc-900 text-zinc-500 rounded-xl hover:text-yellow-400 transition-colors"
         >
-          <RotateCcw className="w-5 h-5" />
+          <RotateCcw className="w-4 h-4" />
         </button>
       </div>
-      <div className="grid grid-cols-4 gap-2 w-full mt-2">
+      <div className="grid grid-cols-4 gap-1.5 w-full mt-1">
         {[30, 60, 90, 120].map(val => (
           <button
             key={val}
@@ -626,7 +626,7 @@ function Modal({ children, onClose, title }: { children: React.ReactNode, onClos
             <X className="w-6 h-6" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-6 no-scrollbar">
+        <div className="flex-1 overflow-y-auto p-5 no-scrollbar">
           {children}
         </div>
       </motion.div>
@@ -836,25 +836,25 @@ function ExerciseConfigModal({ exercise, onSave, history, playBeep }: { exercise
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6">
+      <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
-           <h3 className="text-3xl font-black text-yellow-400 italic uppercase tracking-tighter leading-none">{exercise.name}</h3>
-           <span className="inline-block mt-2 text-[10px] font-black italic uppercase px-2 py-0.5 bg-zinc-800 text-zinc-500 rounded-md tracking-widest">{exercise.muscleGroup}</span>
+           <h3 className="text-2xl font-black text-yellow-400 italic uppercase tracking-tighter leading-none">{exercise.name}</h3>
+           <span className="inline-block mt-2 text-[9px] font-black italic uppercase px-2 py-0.5 bg-zinc-800 text-zinc-500 rounded-md tracking-widest">{exercise.muscleGroup}</span>
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 shrink-0">
           {lastBest > 0 && (
             <div className="text-right">
-               <p className="text-[9px] font-black text-zinc-600 uppercase tracking-widest italic">PERSONAL BEST</p>
-               <p className="text-xl font-black text-white italic">{lastBest}kg</p>
+               <p className="text-[8px] font-black text-zinc-600 uppercase tracking-widest italic">PERSONAL BEST</p>
+               <p className="text-lg font-black text-white italic">{lastBest}kg</p>
             </div>
           )}
           {lastExerciseData && (
             <div className="text-right">
-               <p className="text-[9px] font-black text-yellow-400/50 uppercase tracking-widest italic">ÚLTIMO TREINO</p>
+               <p className="text-[8px] font-black text-yellow-400/50 uppercase tracking-widest italic">ÚLTIMO TREINO</p>
                <div className="flex gap-1 justify-end">
                  {lastExerciseData.sets.slice(0, 3).map((s, i) => (
-                   <span key={`last-set-${s.id}-${i}`} className="text-[10px] font-bold text-zinc-400">{s.weight}kg</span>
+                   <span key={`last-set-${s.id}-${i}`} className="text-[9px] font-bold text-zinc-400">{s.weight}kg</span>
                  ))}
                </div>
             </div>
@@ -862,23 +862,23 @@ function ExerciseConfigModal({ exercise, onSave, history, playBeep }: { exercise
         </div>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {sets.map((set, idx) => (
           <motion.div 
             layout
             key={set.id} 
-            className="bg-zinc-900 p-6 rounded-[2.5rem] border border-zinc-800 flex flex-col gap-6 relative shadow-sm"
+            className="bg-zinc-900 p-4 rounded-3xl border border-zinc-800 flex flex-col gap-4 relative shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="w-10 h-10 rounded-2xl bg-black flex items-center justify-center font-black text-yellow-400 border border-zinc-800 italic text-sm">
+              <span className="w-9 h-9 rounded-xl bg-black flex items-center justify-center font-black text-yellow-400 border border-zinc-800 italic text-[10px]">
                 SET {idx + 1}
               </span>
-              <div className="flex gap-2">
+              <div className="flex gap-1.5">
                 {(['A', 'P', 'V'] as SetType[]).map(type => (
                   <button
                     key={type}
                     onClick={() => updateSet(set.id, { type })}
-                    className={`w-9 h-9 rounded-xl text-[10px] font-black flex items-center justify-center transition-all italic ${
+                    className={`w-8 h-8 rounded-lg text-[9px] font-black flex items-center justify-center transition-all italic ${
                       set.type === type 
                       ? 'bg-yellow-400 text-black shadow-lg shadow-yellow-400/20' 
                       : 'bg-black text-zinc-600 border border-zinc-800 hover:border-zinc-600'
@@ -888,56 +888,56 @@ function ExerciseConfigModal({ exercise, onSave, history, playBeep }: { exercise
                   </button>
                 ))}
                 {sets.length > 1 && (
-                  <button onClick={() => removeSet(set.id)} className="w-9 h-9 rounded-xl bg-red-950 text-red-500 flex items-center justify-center hover:bg-red-900 transition-colors border border-red-900/50">
-                    <Trash2 className="w-5 h-5" />
+                  <button onClick={() => removeSet(set.id)} className="w-8 h-8 rounded-lg bg-red-950/30 text-red-500 flex items-center justify-center hover:bg-red-950 transition-colors border border-red-900/30">
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
-               <div className="space-y-2">
-                 <label className="block text-[10px] font-black text-zinc-600 uppercase tracking-widest italic">CARGA (KG)</label>
-                 <div className="flex items-center gap-3">
+            <div className="grid grid-cols-2 gap-3">
+               <div className="space-y-1.5">
+                 <label className="block text-[9px] font-black text-zinc-600 uppercase tracking-widest italic leading-none">CARGA (KG)</label>
+                 <div className="flex items-center gap-1.5">
                     <button 
                       onClick={() => updateSet(set.id, { weight: Math.max(0, set.weight - 1) })}
-                      className="w-10 h-10 rounded-xl bg-zinc-800 text-white flex items-center justify-center font-black"
+                      className="w-9 h-9 shrink-0 rounded-lg bg-zinc-800 text-white flex items-center justify-center font-black text-sm active:scale-90 transition-transform"
                     >-</button>
                     <input 
                       type="number" 
                       value={set.weight}
                       onChange={(e) => updateSet(set.id, { weight: Number(e.target.value) })}
-                      className="flex-1 text-center bg-black border border-zinc-800 rounded-xl py-2 font-black text-xl text-yellow-400 focus:ring-1 focus:ring-yellow-400"
+                      className="w-full min-w-0 text-center bg-black border border-zinc-800 rounded-lg py-1.5 font-black text-lg text-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button 
                       onClick={() => updateSet(set.id, { weight: set.weight + 1 })}
-                      className="w-10 h-10 rounded-xl bg-zinc-800 text-white flex items-center justify-center font-black"
+                      className="w-9 h-9 shrink-0 rounded-lg bg-zinc-800 text-white flex items-center justify-center font-black text-sm active:scale-90 transition-transform"
                     >+</button>
                  </div>
                </div>
-               <div className="space-y-2">
-                 <label className="block text-[10px] font-black text-zinc-600 uppercase tracking-widest italic">REPETIÇÕES</label>
-                 <div className="flex items-center gap-3">
+               <div className="space-y-1.5">
+                 <label className="block text-[9px] font-black text-zinc-600 uppercase tracking-widest italic leading-none">REPETIÇÕES</label>
+                 <div className="flex items-center gap-1.5">
                     <button 
                       onClick={() => updateSet(set.id, { reps: Math.max(0, set.reps - 1) })}
-                      className="w-10 h-10 rounded-xl bg-zinc-800 text-white flex items-center justify-center font-black"
+                      className="w-9 h-9 shrink-0 rounded-lg bg-zinc-800 text-white flex items-center justify-center font-black text-sm active:scale-90 transition-transform"
                     >-</button>
                     <input 
                       type="number" 
                       value={set.reps}
                       onChange={(e) => updateSet(set.id, { reps: Number(e.target.value) })}
-                      className="flex-1 text-center bg-black border border-zinc-800 rounded-xl py-2 font-black text-xl text-yellow-400 focus:ring-1 focus:ring-yellow-400"
+                      className="w-full min-w-0 text-center bg-black border border-zinc-800 rounded-lg py-1.5 font-black text-lg text-yellow-400 focus:ring-1 focus:ring-yellow-400 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button 
                       onClick={() => updateSet(set.id, { reps: set.reps + 1 })}
-                      className="w-10 h-10 rounded-xl bg-zinc-800 text-white flex items-center justify-center font-black"
+                      className="w-9 h-9 shrink-0 rounded-lg bg-zinc-800 text-white flex items-center justify-center font-black text-sm active:scale-90 transition-transform"
                     >+</button>
                  </div>
                </div>
             </div>
 
-            <div className="space-y-3 pt-2">
-               <label className="block text-[10px] font-black text-zinc-600 uppercase tracking-widest italic flex items-center gap-2">
+            <div className="space-y-2.5">
+               <label className="block text-[9px] font-black text-zinc-600 uppercase tracking-widest italic flex items-center gap-2 leading-none">
                  <Clock className="w-3 h-3" /> CRONÔMETRO DE DESCANSO
                </label>
                <Timer 
